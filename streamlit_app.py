@@ -19,7 +19,7 @@ for col, label, value in zip(st.columns(3), ["Events", "Failed logins", "Alerts"
                              [len(df), sum(df.Outcome == "failure"), len(alerts)]):
     col.metric(label, value, border=True)
 if alerts:
-    for second, name, times in alerts:
+    for name, second, times in alerts:
         st.warning(f"Review **{name}** · Success at {second}s after failures at " +
                    ", ".join(f"{t}s" for t in times) + ". Verify the activity with the account owner.")
 else:
